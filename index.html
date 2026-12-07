@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>คานะ คิวซ์ 🌸 ฝึกจำ ฮิรางานะ และ คาตาคานะ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1d1b2e;
+    --paper: #fff9f4;
+    --sakura: #ffd1e3;
+    --sakura-deep: #ff6fa5;
+    --sky: #bfe6ff;
+    --sun: #ffe066;
+    --mint: #9ff0cf;
+    --lilac: #d9ccff;
+    --lilac-deep: #7d5bf0;
+    --border: 4px solid var(--ink);
+    --shadow: 6px 6px 0 var(--ink);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: "Sarabun", "Zen Maru Gothic", system-ui, sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(16px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
+    background:
+      radial-gradient(circle at 20% 15%, #fff 0 6%, transparent 6.5%),
+      radial-gradient(circle at 80% 70%, #fff 0 5%, transparent 5.5%),
+      radial-gradient(rgba(29, 27, 46, .09) 1.5px, transparent 1.6px) 0 0 / 14px 14px,
+      linear-gradient(170deg, var(--sky) 0%, var(--sakura) 55%, #ffe9d6 100%);
+    overflow-x: hidden;
+  }
+
+  .petal {
+    position: fixed;
+    top: -40px;
+    width: 18px;
+    height: 14px;
+    background: var(--sakura-deep);
+    border: 2px solid var(--ink);
+    border-radius: 0 100% 0 100%;
+    opacity: .75;
+    pointer-events: none;
+    z-index: 0;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translate(var(--drift, 60px), 110vh) rotate(540deg); }
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 500px;
+    background: var(--paper);
+    border: var(--border);
+    border-radius: 28px;
+    box-shadow: 10px 10px 0 var(--ink);
+    padding: 22px 20px 26px;
+  }
+
+  .logo {
+    text-align: center;
+    margin: 0 0 4px;
+    font-family: "Dela Gothic One", "Sarabun", sans-serif;
+    font-size: 2.1rem;
+    line-height: 1.1;
+    color: var(--sakura-deep);
+    -webkit-text-stroke: 2px var(--ink);
+    text-shadow: 4px 4px 0 var(--ink);
+    letter-spacing: 1px;
+  }
+  .tagline {
+    text-align: center;
+    margin: 6px auto 18px;
+    display: block;
+    font-weight: 700;
+    font-size: .95rem;
+  }
+  .tagline span {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 4px 14px;
+    border-radius: 999px;
+    transform: skewX(-8deg);
+    display: inline-block;
+  }
+  .hidden { display: none !important; }
+
+  .label {
+    font-family: "Sarabun", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin: 18px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .label::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background: var(--sun);
+    border: 3px solid var(--ink);
+    transform: rotate(45deg);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    border: 3px solid var(--ink);
+    background: #fff;
+    color: var(--ink);
+    padding: 9px 14px;
+    border-radius: 14px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform .1s, box-shadow .1s, background .15s;
+  }
+  .chip:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+  .chip:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--sun); }
+  .chip[data-mode="katakana"][aria-pressed="true"] { background: var(--sky); }
+  .chip[data-mode="mixed"][aria-pressed="true"] { background: var(--lilac); }
+
+  .btn {
+    display: block;
+    width: 100%;
+    margin-top: 24px;
+    padding: 16px;
+    font-family: "Dela Gothic One", "Sarabun", sans-serif;
+    font-size: 1.15rem;
+    color: var(--ink);
+    background: var(--sakura);
+    border: var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform .08s, box-shadow .08s;
+  }
+  .btn:hover { background: #ffc2da; }
+  .btn:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--ink); }
+  .btn-ghost {
+    border: 3px solid var(--ink);
+    background: #fff;
+    color: var(--ink);
+    padding: 7px 12px;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .btn-ghost:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .keys-note {
+    text-align: center;
+    font-size: .9rem;
+    font-weight: 600;
+    margin-top: 16px;
+    opacity: .8;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    background: #fff;
+    border: 3px solid var(--ink);
+    border-radius: 12px;
+    padding: 5px 12px;
+    font-weight: 700;
+    font-size: .9rem;
+    box-shadow: 3px 3px 0 var(--ink);
+    white-space: nowrap;
+  }
+  .stat.streak { background: var(--sun); }
+
+  .stage {
+    position: relative;
+    border: var(--border);
+    border-radius: 16px;
+    background:
+      radial-gradient(rgba(29, 27, 46, .13) 2px, transparent 2.2px) 0 0 / 12px 12px,
+      linear-gradient(160deg, #fff 0%, var(--sky) 100%);
+    padding: 28px 14px 22px;
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,.55) 0 2deg, transparent 2deg 12deg);
+    pointer-events: none;
+    -webkit-mask: radial-gradient(circle at 50% 50%, transparent 35%, #000 80%);
+            mask: radial-gradient(circle at 50% 50%, transparent 35%, #000 80%);
+  }
+  .kana {
+    position: relative;
+    font-family: "Dela Gothic One", "Zen Maru Gothic", sans-serif;
+    font-size: 7rem;
+    line-height: 1.05;
+    color: #fff;
+    -webkit-text-stroke: 3px var(--ink);
+    text-shadow: 6px 6px 0 var(--lilac-deep), 6px 6px 0 2px var(--ink);
+    animation: pop .45s cubic-bezier(.2, 1.5, .4, 1);
+  }
+  @keyframes pop {
+    0% { transform: scale(.3) rotate(-12deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  .script-tag {
+    position: relative;
+    margin-top: 6px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 700;
+    font-size: .85rem;
+    padding: 3px 12px;
+    border-radius: 999px;
+  }
+
+  .bubble {
+    position: relative;
+    margin-top: 16px;
+    background: #fff;
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    padding: 10px 14px;
+    font-weight: 600;
+    font-size: .95rem;
+    max-width: 90%;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .bubble::after {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 30px;
+    border: 8px solid transparent;
+    border-bottom: 10px solid var(--ink);
+    border-top: 0;
+  }
+  .bubble::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 33px;
+    border: 6px solid transparent;
+    border-bottom: 8px solid #fff;
+    border-top: 0;
+    z-index: 1;
+  }
+  .btn-hint {
+    margin-top: 14px;
+    font-family: "Dela Gothic One", "Sarabun", sans-serif;
+    font-size: .95rem;
+    background: var(--mint);
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    padding: 8px 16px;
+    box-shadow: 3px 3px 0 var(--ink);
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .btn-hint:disabled { opacity: .45; cursor: default; box-shadow: none; }
+
+  .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .choice {
+    position: relative;
+    padding: 16px 8px;
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    background: #fff;
+    color: var(--ink);
+    font-family: "Dela Gothic One", "Zen Maru Gothic", sans-serif;
+    font-size: 1.25rem;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform .08s, box-shadow .08s, background .15s;
+  }
+  .choice:hover:not(:disabled) { background: var(--sakura); transform: translate(-1px, -1px); }
+  .choice:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+  .choice:disabled { cursor: default; }
+  .choice .key {
+    position: absolute;
+    top: 4px;
+    left: 8px;
+    font-family: "Sarabun", sans-serif;
+    font-size: .7rem;
+    font-weight: 700;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 6px;
+    padding: 0 5px;
+  }
+  .choice.correct { background: var(--mint); }
+  .choice.wrong { background: #ffb8c6; }
+
+  .feedback {
+    min-height: 2.6rem;
+    margin-top: 14px;
+    text-align: center;
+    font-family: "Dela Gothic One", "Sarabun", sans-serif;
+    font-size: 1.1rem;
+  }
+  .feedback span {
+    display: inline-block;
+    padding: 2px 14px;
+    border: 3px solid var(--ink);
+    border-radius: 12px;
+    box-shadow: 3px 3px 0 var(--ink);
+    animation: burst .4s cubic-bezier(.2, 1.6, .4, 1);
+  }
+  .feedback .good { background: var(--sun); }
+  .feedback .bad { background: #ffb8c6; }
+  @keyframes burst {
+    0% { transform: scale(.4); }
+    100% { transform: scale(1); }
+  }
+  .streak-pop { animation: pulse .5s ease; }
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.22); }
+    100% { transform: scale(1); }
+  }
+
+  .result { text-align: center; padding: 8px 0 6px; }
+  .result .stars { font-size: 2rem; letter-spacing: 6px; }
+  .result h2 {
+    font-family: "Dela Gothic One", "Sarabun", sans-serif;
+    font-size: 1.9rem;
+    margin: 8px 0;
+    color: var(--sakura-deep);
+    -webkit-text-stroke: 2px var(--ink);
+    text-shadow: 4px 4px 0 var(--ink);
+  }
+  .score-badge {
+    display: inline-block;
+    font-family: "Dela Gothic One", sans-serif;
+    font-size: 2.6rem;
+    background: var(--sun);
+    border: var(--border);
+    border-radius: 18px;
+    padding: 6px 22px;
+    box-shadow: var(--shadow);
+    margin: 10px 0;
+  }
+  .result p { font-weight: 600; }
+
+  @media (max-width: 380px) {
+    .kana { font-size: 5.2rem; }
+    .choice { font-size: 1.05rem; }
+    .logo { font-size: 1.7rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="petals" aria-hidden="true"></div>
+
+<main class="app">
+
+  <!-- ============ เมนู ============ -->
+  <section id="menu">
+    <h1 class="logo">เกมฝึกจำ</h1>
+    <div class="tagline"><span>มาจำ ฮิรางานะ และ คาตาคานะ กันเถอะ！</span></div>
+
+    <div class="label">โหมด</div>
+    <div class="chips" id="modeChips">
+      <button class="chip" data-mode="hiragana" aria-pressed="true">ฮิรางานะ</button>
+      <button class="chip" data-mode="katakana" aria-pressed="false">คาตาคานะ</button>
+      <button class="chip" data-mode="mixed" aria-pressed="false">ผสมทั้งคู่</button>
+    </div>
+
+    <div class="label">กลุ่มเสียง</div>
+    <div class="chips" id="groupChips">
+      <button class="chip" data-group="vowel" aria-pressed="true">สระ a i u e o</button>
+      <button class="chip" data-group="k" aria-pressed="false">แถว K</button>
+      <button class="chip" data-group="s" aria-pressed="false">แถว S</button>
+      <button class="chip" data-group="t" aria-pressed="false">แถว T</button>
+      <button class="chip" data-group="n" aria-pressed="false">แถว N</button>
+      <button class="chip" data-group="all" aria-pressed="false">ทั้งหมด</button>
+    </div>
+
+    <button class="btn" id="startBtn">▶ เริ่มเลย！</button>
+    <p class="keys-note">กดปุ่ม 1–4 บนคีย์บอร์ดเพื่อตอบได้เลย</p>
+  </section>
+
+  <!-- ============ เล่นเกม ============ -->
+  <section id="game" class="hidden">
+    <div class="topbar">
+      <button class="btn-ghost" id="backBtn">← เมนู</button>
+      <span class="stat" id="scoreStat">คะแนน 0</span>
+      <span class="stat streak" id="streakStat">ต่อเนื่อง 0</span>
+    </div>
+
+    <div class="stage">
+      <div class="kana" id="kanaChar">あ</div>
+      <div class="script-tag" id="kanaMode">ฮิรางานะ</div>
+      <div class="bubble hidden" id="hintBox"></div>
+    </div>
+
+    <div style="text-align:center">
+      <button class="btn-hint" id="hintBtn">💡 คำใบ้</button>
+    </div>
+
+    <div class="choices" id="choices"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ สรุปผล ============ -->
+  <section id="done" class="hidden">
+    <div class="result">
+      <div class="stars">★★★</div>
+      <h2>ยอดเยี่ยม！</h2>
+      <p>คะแนนของคุณ</p>
+      <div class="score-badge" id="finalScore">0 / 0</div>
+      <p>ตอบถูกต่อเนื่องสูงสุด：<span id="bestStreak">0</span> ข้อ</p>
+    </div>
+    <button class="btn" id="againBtn">เล่นอีกรอบ</button>
+    <button class="btn-ghost" id="menuBtn" style="display:block;width:100%;margin-top:12px;text-align:center">กลับเมนู</button>
+  </section>
+
+</main>
+
+<script>
+(() => {
+  // ---------- ข้อมูล: [romaji, ฮิรางานะ, คาตาคานะ, กลุ่ม, คำใบ้ภาษาไทย] ----------
+  const KANA = [
+    ["a","あ","ア","vowel","あ เหมือนคนกางแขน ส่วน ア เป็นเส้นแหลมเหมือนหลังคาบ้าน"],
+    ["i","い","イ","vowel","い เหมือนเส้นคู่ขนานสองเส้น ส่วน イ เป็นขีดเฉียงสองขีด"],
+    ["u","う","ウ","vowel","う เหมือนนกกำลังบินโฉบ ส่วน ウ มีหัวและขาตรงกลาง"],
+    ["e","え","エ","vowel","え มีห่วงโค้งคล้ายตัว E ส่วน エ มีขีดนอนสามขีด"],
+    ["o","お","オ","vowel","お คล้ายคนถือไม้กางเขน ส่วน オ มีขีดนอนสองขีดกับตะขอ"],
+    ["ka","か","カ","k","か มีตะขอคล้ายตัว ก ส่วน カ มีขีดแหลมด้านล่าง"],
+    ["ki","き","キ","k","き คล้ายกุญแจที่มีขีดขวางสามขีด ส่วน キ มีขีดคล้ายกุญแจ"],
+    ["ku","く","ク","k","く เหมือนปากนกที่อ้าออก ส่วน ク คล้ายลูกศรชี้มุม"],
+    ["ke","け","ケ","k","け เหมือนคนกางขา ส่วน ケ เป็นหัวลูกศรสองอันซ้อนกัน"],
+    ["ko","こ","コ","k","こ เป็นกล่องที่มีขีดนอนสองขีด ส่วน コ เป็นตัว L กลับด้าน"],
+    ["sa","さ","サ","s","さ มีตะขอคล้ายตัว ซ ส่วน サ มีขีดชี้ลงเหมือนซ่า"],
+    ["shi","し","シ","s","し เหมือนตะขอตกปลา ส่วน シ เหมือนร่มเล็กๆ ชิ（ร่ม）"],
+    ["su","す","ス","s","す มีห่วงด้านล่างคล้ายสุ ส่วน ス มีลูกศรลงกับขีดนอน"],
+    ["se","せ","セ","s","せ คล้ายลายเซ็นมีขีดยาว ส่วน セ คล้ายเลข 7 ซ้อนกัน"],
+    ["so","そ","ソ","s","そ เหมือนงูที่ขดตัว（โซ่）ส่วน ソ มีขีดเฉียงสองเส้น"],
+    ["ta","た","タ","t","た มีขีดนอนกับตะขอ ส่วน タ คล้ายเลข 9 กลับหัว"],
+    ["chi","ち","チ","t","ち คล้ายคนถือช้อนตักของ ส่วน チ คล้ายคนยกแขนชูขึ้น"],
+    ["tsu","つ","ツ","t","つ เหมือนรอยยิ้มเล็กๆ ส่วน ツ คล้ายหัวจุกมีตาสองจุด"],
+    ["te","て","テ","t","て เหมือนคนยกแขนขึ้นคล้ายตัว T ส่วน テ เหมือนคนแบกของ"],
+    ["to","と","ト","t","と มีหางยาวด้านล่าง ส่วน ト คล้ายตะปูคว่ำ"],
+    ["na","な","ナ","n","な มีวงกลมกับหาง ส่วน ナ เป็นมีดเฉียงกับขีดตั้ง"],
+    ["ni","に","ニ","n","に คือขีดนอนสองขีด จำง่ายที่สุด ส่วน ニ ก็เป็นสองขีดเหมือนกัน"],
+    ["nu","ぬ","ヌ","n","ぬ มีห่วงคล้ายเลข 2 ส่วน ヌ คล้ายคันเบ็ด"],
+    ["ne","ね","ネ","n","ね คล้ายเสาไฟที่มีห่วงอยู่ด้านบน ส่วน ネ มีแขนไขว้กัน"],
+    ["no","の","ノ","n","の เป็นวงกลมเล็กๆ ส่วน ノ เป็นขีดเฉียงเส้นเดียวสั้นๆ"]
+  ];
+
+  // ---------- สถานะ ----------
+  const state = {
+    mode: "hiragana",
+    group: "vowel",
+    current: null,
+    locked: false,
+    score: 0,
+    asked: 0,
+    streak: 0,
+    best: 0,
+    pool: []
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const menu = $("menu"), game = $("game"), done = $("done");
+  const kanaChar = $("kanaChar"), kanaMode = $("kanaMode"), hintBox = $("hintBox");
+  const hintBtn = $("hintBtn"), choicesEl = $("choices"), feedback = $("feedback");
+  const scoreStat = $("scoreStat"), streakStat = $("streakStat");
+
+  // ---------- เสียง (WebAudio ไม่ต้องใช้ไฟล์) ----------
+  let audioCtx = null;
+  function tone(freq, start, dur, type = "square", vol = 0.08) {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const t0 = audioCtx.currentTime + start;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, t0);
+    gain.gain.linearRampToValueAtTime(vol, t0 + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.05);
+  }
+  function sfxCorrect() { tone(784, 0, .12); tone(988, .08, .12); tone(1319, .16, .28); }
+  function sfxWrong()   { tone(196, 0, .22, "sawtooth", .07); tone(147, .16, .3, "sawtooth", .07); }
+
+  // ---------- ตัวช่วย ----------
+  const shuffle = (arr) => {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  };
+
+  function buildPool() {
+    return KANA.filter(r => state.group === "all" || r[3] === state.group);
+  }
+
+  function pickQuestion() {
+    if (state.pool.length === 0) state.pool = shuffle(buildPool().slice());
+    const row = state.pool.pop();
+    const script = state.mode === "hiragana" ? "hira"
+                 : state.mode === "katakana" ? "kata"
+                 : (Math.random() < 0.5 ? "hira" : "kata");
+    return {
+      romaji: row[0],
+      char: script === "hira" ? row[1] : row[2],
+      script,
+      hint: row[4]
+    };
+  }
+
+  function makeChoices(correctRomaji) {
+    const correctRow = KANA.find(r => r[0] === correctRomaji);
+    const sameGroup = shuffle(KANA.filter(r => r[0] !== correctRomaji && r[3] === correctRow[3]).map(r => r[0]));
+    const distractors = sameGroup.slice(0, 3);
+    const others = shuffle(KANA.map(r => r[0]).filter(r => r !== correctRomaji && !distractors.includes(r)));
+    while (distractors.length < 3) distractors.push(others.shift());
+    return shuffle([correctRomaji, ...distractors]);
+  }
+
+  // ---------- การเล่น ----------
+  function nextQuestion() {
+    state.locked = false;
+    hintBox.classList.add("hidden");
+    hintBtn.disabled = false;
+    feedback.innerHTML = "";
+
+    const q = (state.current = pickQuestion());
+    kanaChar.textContent = q.char;
+    kanaChar.style.animation = "none";
+    void kanaChar.offsetWidth;
+    kanaChar.style.animation = "";
+    kanaMode.textContent = q.script === "hira" ? "ฮิรางานะ" : "คาตาคานะ";
+
+    choicesEl.innerHTML = "";
+    makeChoices(q.romaji).forEach((romaji, i) => {
+      const b = document.createElement("button");
+      b.className = "choice";
+      b.dataset.value = romaji;
+      b.innerHTML = `<span class="key">${i + 1}</span>${romaji}`;
+      b.addEventListener("click", () => answer(romaji));
+      choicesEl.appendChild(b);
+    });
+    updateStats();
+  }
+
+  function answer(romaji) {
+    if (state.locked) return;
+    state.locked = true;
+    state.asked++;
+    const q = state.current;
+    const buttons = [...choicesEl.querySelectorAll(".choice")];
+    buttons.forEach(b => {
+      b.disabled = true;
+      if (b.dataset.value === q.romaji) b.classList.add("correct");
+    });
+
+    if (romaji === q.romaji) {
+      state.score++;
+      state.streak++;
+      state.best = Math.max(state.best, state.streak);
+      const text = state.streak >= 3 ? `ถูกต้อง！ ต่อเนื่อง ${state.streak} ข้อ` : "ถูกต้อง！";
+      feedback.innerHTML = `<span class="good">${text}</span>`;
+      sfxCorrect();
+      pulse(streakStat);
+    } else {
+      const chosen = buttons.find(b => b.dataset.value === romaji);
+      if (chosen) chosen.classList.add("wrong");
+      state.streak = 0;
+      feedback.innerHTML = `<span class="bad">ผิดนะ… เฉลยคือ「${q.romaji}」</span>`;
+      sfxWrong();
+    }
+    updateStats();
+    setTimeout(() => {
+      if (state.asked >= 10) return endRound();
+      nextQuestion();
+    }, 1300);
+  }
+
+  function showHint() {
+    if (!state.current || state.locked) return;
+    hintBox.textContent = "💡 " + state.current.hint;
+    hintBox.classList.remove("hidden");
+    hintBtn.disabled = true;
+  }
+
+  function pulse(el) {
+    el.classList.remove("streak-pop");
+    void el.offsetWidth;
+    el.classList.add("streak-pop");
+  }
+
+  function updateStats() {
+    scoreStat.textContent = `คะแนน ${state.score}/${state.asked}`;
+    streakStat.textContent = `ต่อเนื่อง ${state.streak}`;
+  }
+
+  function startGame() {
+    Object.assign(state, { score: 0, asked: 0, streak: 0, best: 0, pool: [] });
+    menu.classList.add("hidden");
+    done.classList.add("hidden");
+    game.classList.remove("hidden");
+    nextQuestion();
+  }
+
+  function endRound() {
+    game.classList.add("hidden");
+    done.classList.remove("hidden");
+    $("finalScore").textContent = `${state.score} / ${state.asked}`;
+    $("bestStreak").textContent = state.best;
+  }
+
+  function showMenu() {
+    game.classList.add("hidden");
+    done.classList.add("hidden");
+    menu.classList.remove("hidden");
+  }
+
+  // ---------- ผูกปุ่มในเมนู ----------
+  function bindChips(containerId, key) {
+    const container = $(containerId);
+    container.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      container.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", "false"));
+      btn.setAttribute("aria-pressed", "true");
+      state[key] = btn.dataset[key];
+    });
+  }
+  bindChips("modeChips", "mode");
+  bindChips("groupChips", "group");
+
+  $("startBtn").addEventListener("click", startGame);
+  $("backBtn").addEventListener("click", showMenu);
+  $("menuBtn").addEventListener("click", showMenu);
+  $("againBtn").addEventListener("click", startGame);
+  hintBtn.addEventListener("click", showHint);
+
+  // ---------- คีย์บอร์ด 1-4 ----------
+  document.addEventListener("keydown", (e) => {
+    if (game.classList.contains("hidden")) return;
+    const idx = ["1", "2", "3", "4"].indexOf(e.key);
+    if (idx === -1) return;
+    const btn = choicesEl.querySelectorAll(".choice")[idx];
+    if (btn && !state.locked) answer(btn.dataset.value);
+  });
+
+  // ---------- กลีบซากุระตกประดับ ----------
+  const petalsBox = $("petals");
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (let i = 0; i < 14; i++) {
+      const p = document.createElement("span");
+      p.className = "petal";
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.setProperty("--drift", (Math.random() * 160 - 80) + "px");
+      p.style.animationDuration = (9 + Math.random() * 9) + "s";
+      p.style.animationDelay = (-Math.random() * 14) + "s";
+      petalsBox.appendChild(p);
+    }
+  }
+})();
+</script>
+</body>
+</html>
